@@ -1,4 +1,5 @@
-# Publishes this n8n community node package to npm on every version tag push.
+# Stages this n8n community node package on npm on every version tag push.
+# A maintainer then approves the version with 2FA on npmjs.com.
 #
 # Starting May 1 2026, n8n requires all community nodes to be published via
 # GitHub Actions with npm provenance statements. This workflow satisfies that
@@ -94,6 +95,12 @@ jobs:
         #   .npmrc here before publishing.
         run: |
           [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
+          npm install -g npm@11
+          npm run lint
+          npm run build
+          # Uploads the version for a maintainer to approve with 2FA on npmjs.com.
+          npm stage publish
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+          RELEASE_MODE: 'true'
