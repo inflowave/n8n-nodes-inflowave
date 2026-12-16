@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-inflowave.inflowaveTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Sales", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://inflowave.io" }],
+		"primaryDocumentation": [{ "url": "https://inflowave.io" }]
+	}
+}
